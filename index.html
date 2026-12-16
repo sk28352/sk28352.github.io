@@ -363,6 +363,73 @@
           </div>
         </article>
 
+
+        <!-- Migraine RAG pipeline -->
+        <article class="card wide reveal">
+          <div class="visual" aria-hidden="true">
+            <svg viewBox="0 0 560 340" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9AA1A8"/></marker>
+              </defs>
+              <!-- garbled page -->
+              <rect class="v-box" x="28" y="40" width="112" height="120" rx="8"/>
+              <text class="v-faint" x="40" y="62" style="font-size:9px">/gid00019/gid00006</text>
+              <text class="v-faint" x="40" y="76" style="font-size:9px">/gid00042/gid00013</text>
+              <text class="v-faint" x="40" y="90" style="font-size:9px">/gid00020/gid00021</text>
+              <text class="v-faint" x="40" y="104" style="font-size:9px">/gid00016/gid00010</text>
+              <rect x="40" y="116" width="40" height="34" rx="4" fill="rgba(23,25,28,.07)"/>
+              <path d="M46 144 L56 130 L64 138 L74 124" fill="none" stroke="#9AA1A8" stroke-width="1.5"/>
+              <text class="v-faint" x="84" y="136" style="font-size:9px">image-only</text>
+              <text class="v-label" x="84" y="182" text-anchor="middle">Raw PDF</text>
+              <path d="M146 100 L 172 100" stroke="#9AA1A8" stroke-width="1.5" marker-end="url(#arr2)"/>
+              <!-- clean page -->
+              <g class="float">
+                <rect x="178" y="40" width="112" height="120" rx="8" fill="#FFFFFF" stroke="rgba(14,124,102,.5)"/>
+                <rect x="190" y="56" width="40" height="44" rx="3" fill="none" stroke="rgba(14,124,102,.3)" stroke-dasharray="3 3"/>
+                <rect x="194" y="62" width="30" height="4" rx="2" fill="#0E7C66"/><rect x="194" y="71" width="32" height="4" rx="2" fill="#C6CCD1"/><rect x="194" y="80" width="28" height="4" rx="2" fill="#C6CCD1"/><rect x="194" y="89" width="32" height="4" rx="2" fill="#C6CCD1"/>
+                <rect x="238" y="56" width="40" height="44" rx="3" fill="none" stroke="rgba(14,124,102,.3)" stroke-dasharray="3 3"/>
+                <rect x="242" y="62" width="30" height="4" rx="2" fill="#0E7C66"/><rect x="242" y="71" width="32" height="4" rx="2" fill="#C6CCD1"/><rect x="242" y="80" width="26" height="4" rx="2" fill="#C6CCD1"/><rect x="242" y="89" width="32" height="4" rx="2" fill="#C6CCD1"/>
+                <rect x="186" y="110" width="96" height="34" rx="4" fill="rgba(183,121,31,.10)" stroke="rgba(183,121,31,.45)"/>
+                <text class="v-label" x="234" y="131" text-anchor="middle" style="fill:#8A5A0B;font-size:9px">OCR: “Aura: 5–60 min”</text>
+              </g>
+              <text class="v-label" x="234" y="182" text-anchor="middle">Parsed + OCR</text>
+              <path d="M296 100 L 322 100" stroke="#9AA1A8" stroke-width="1.5" marker-end="url(#arr2)"/>
+              <!-- retrieval stack -->
+              <rect x="328" y="44" width="92" height="30" rx="8" fill="#FFFFFF" stroke="#D3D8D5"/><text class="v-label" x="374" y="63" text-anchor="middle">Vector</text>
+              <rect x="430" y="44" width="92" height="30" rx="8" fill="#FFFFFF" stroke="#D3D8D5"/><text class="v-label" x="476" y="63" text-anchor="middle">BM25</text>
+              <path d="M374 74 C 374 88, 420 86, 425 96" fill="none" stroke="#9AA1A8" stroke-width="1.5"/>
+              <path d="M476 74 C 476 88, 430 86, 425 96" fill="none" stroke="#9AA1A8" stroke-width="1.5" marker-end="url(#arr2)"/>
+              <rect x="350" y="98" width="150" height="28" rx="8" fill="rgba(14,124,102,.08)" stroke="rgba(14,124,102,.55)"/><text class="v-label" x="425" y="116" text-anchor="middle" style="fill:#0A5F4E">Hybrid fusion + rerank</text>
+              <path d="M425 126 L 425 138" stroke="#9AA1A8" stroke-width="1.5" marker-end="url(#arr2)"/>
+              <rect x="350" y="142" width="150" height="28" rx="14" fill="#FFFFFF" stroke="#D3D8D5"/><text class="v-label" x="425" y="160" text-anchor="middle">Grounded answer</text>
+              <circle r="4" fill="#0E7C66"><animateMotion dur="3s" repeatCount="indefinite" path="M146 100 L 172 100 M296 100 L 322 100 L 374 74 L 425 112 L 425 156"/></circle>
+
+              <!-- results -->
+              <text class="v-faint" x="28" y="226">Retrieval hit rate (vector retriever)</text>
+              <text class="v-label" x="28" y="250">Starter pipeline</text>
+              <rect x="150" y="241" width="300" height="11" rx="5.5" fill="rgba(23,25,28,.07)"/>
+              <rect class="bar-grow" x="150" y="241" width="90" height="11" rx="5.5" fill="#9AA1A8"/>
+              <text class="v-label" x="462" y="250">0.30</text>
+              <text class="v-label" x="28" y="274">Optimized</text>
+              <rect x="150" y="265" width="300" height="11" rx="5.5" fill="rgba(23,25,28,.07)"/>
+              <rect class="bar-grow" x="150" y="265" width="252" height="11" rx="5.5" fill="#0E7C66" style="animation-delay:.12s"/>
+              <text class="v-label" x="462" y="274" style="fill:#0A5F4E">0.84</text>
+              <text class="v-faint" x="28" y="306">Answer faithfulness: hybrid 0.80, with reranking 0.93</text>
+            </svg>
+          </div>
+          <div class="body">
+            <ul class="tags"><li class="tag">RAG</li><li class="tag">Hybrid retrieval</li><li class="tag">OCR</li></ul>
+            <h3>Optimizing a RAG pipeline for a real-world medical PDF</h3>
+            <p>A question-answering system for a WebMD chronic migraine magazine, a hard case for RAG: its decorative fonts turn into glyph codes, pages use two columns, and some facts exist only inside graphics. I improved it one measured step at a time, on a 15-question test set across seven categories, with Mistral NeMo answering and DeepSeek judging.</p>
+            <p><strong style="color:var(--ink);font-weight:600">What moved the needle:</strong> fixing the input, not the retriever. Column-aware parsing and cleaning raised hit rate from 0.30 to 0.84, OCR made image-only facts answerable, and I found a silent bug where the AutoMerging retriever had no chunk hierarchy. Hybrid vector + BM25 retrieval with cross-encoder reranking raised faithfulness from 0.80 to 0.93.</p>
+            <div class="metric"><b>0.30 → 0.84</b><span>retrieval hit rate after rebuilding the ingestion pipeline</span></div>
+            <p class="stack">LlamaIndex, Mistral NeMo, DeepSeek (LLM judge), BM25, MiniLM cross-encoder, pdfplumber, Tesseract OCR</p>
+            <div class="card-links">
+              <a href="https://github.com/sk28352/Migraine-RAG-Pipeline" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>View code</a>
+            </div>
+          </div>
+        </article>
+
         <!-- RAG chatbot -->
         <article class="card reveal">
           <div class="visual" aria-hidden="true">
@@ -672,11 +739,11 @@
     <section id="skills" aria-labelledby="skills-title">
       <div class="sec-head reveal"><h2 id="skills-title">Skills</h2></div>
       <div class="skills">
-        <div class="skill reveal"><h3><i></i>LLMs and agents</h3><ul class="chips"><li>LangGraph</li><li>LangChain</li><li>Agentic RAG</li><li>Self-verification</li><li>Prompt engineering</li><li>OpenRouter</li><li>Ollama</li><li>Hugging Face Transformers</li></ul></div>
-        <div class="skill reveal"><h3><i></i>Retrieval</h3><ul class="chips"><li>RAG pipelines</li><li>ChromaDB</li><li>Dense retrieval</li><li>Embeddings</li><li>Recall@k evaluation</li><li>Document parsing</li></ul></div>
+        <div class="skill reveal"><h3><i></i>LLMs and agents</h3><ul class="chips"><li>LangGraph</li><li>LangChain</li><li>LlamaIndex</li><li>Agentic RAG</li><li>Self-verification</li><li>Prompt engineering</li><li>OpenRouter</li><li>Ollama</li><li>Hugging Face Transformers</li></ul></div>
+        <div class="skill reveal"><h3><i></i>Retrieval</h3><ul class="chips"><li>RAG pipelines</li><li>Hybrid retrieval</li><li>BM25</li><li>Cross-encoder reranking</li><li>ChromaDB</li><li>Embeddings</li><li>PDF parsing and OCR</li></ul></div>
         <div class="skill reveal"><h3><i></i>Models I’ve worked with</h3><ul class="chips"><li>Qwen3</li><li>DeepSeek</li><li>Mistral NeMo</li><li>GPT-4o-mini</li><li>Claude Haiku</li><li>LLaMA 3</li></ul></div>
         <div class="skill reveal"><h3><i></i>NLP</h3><ul class="chips"><li>RoBERTa</li><li>Sentence-BERT</li><li>DeBERTa NLI</li><li>Emotion and intent classification</li><li>LSTM text generation</li></ul></div>
-        <div class="skill reveal"><h3><i></i>Evaluation</h3><ul class="chips"><li>Ablation studies</li><li>McNemar tests</li><li>Bootstrap CIs</li><li>Error analysis</li><li>SHAP</li><li>Cross-validation</li></ul></div>
+        <div class="skill reveal"><h3><i></i>Evaluation</h3><ul class="chips"><li>Ablation studies</li><li>LLM-as-judge</li><li>Retrieval metrics (MRR, hit rate)</li><li>McNemar tests</li><li>Bootstrap CIs</li><li>Error analysis</li><li>SHAP</li><li>Cross-validation</li></ul></div>
         <div class="skill reveal"><h3><i></i>Machine learning</h3><ul class="chips"><li>PyTorch</li><li>TensorFlow</li><li>Keras</li><li>scikit-learn</li><li>XGBoost</li><li>LightGBM</li><li>Ensembles</li></ul></div>
         <div class="skill reveal"><h3><i></i>Forecasting</h3><ul class="chips"><li>ARIMA</li><li>SARIMA</li><li>Prophet</li><li>LSTM</li><li>Regression analysis</li></ul></div>
         <div class="skill reveal"><h3><i></i>Computer vision</h3><ul class="chips"><li>OpenCV</li><li>MobileNet</li><li>Transfer learning</li><li>CNN architectures</li></ul></div>
